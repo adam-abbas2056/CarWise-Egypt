@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+  <!-- CarWise Egypt placeholder illustration (matches the PD2 Figma style) -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b3a48"/>
+      <stop offset="0.55" stop-color="#8a6a64"/>
+      <stop offset="1" stop-color="#c98d68"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#sky)"/>
+  <circle cx="262" cy="46" r="20" fill="#f6c47a"/>
+  <path d="M0 130 L70 62 L120 108 L170 54 L240 120 L290 88 L320 110 L320 180 L0 180 Z" fill="#3f3d4a"/>
+  <path d="M0 150 L60 112 L130 140 L200 104 L270 138 L320 124 L320 180 L0 180 Z" fill="#2b2a34"/>
+  <rect y="150" width="320" height="30" fill="#1f1e26"/>
+  <!-- car -->
+  <path d="M72 150 L80 132 Q96 124 116 122 L134 104 Q144 96 162 96 L196 96 Q212 96 222 106 L240 122 Q262 124 268 134 L270 150 Z" fill="#f4f5f7"/>
+  <path d="M140 108 Q148 101 162 101 L176 101 L176 120 L126 121 Z" fill="#1f1e26"/>
+  <path d="M182 101 L196 101 Q208 101 216 109 L228 121 L182 120 Z" fill="#1f1e26"/>
+  <circle cx="110" cy="150" r="14" fill="#141419"/>
+  <circle cx="110" cy="150" r="6" fill="#8b8f99"/>
+  <circle cx="232" cy="150" r="14" fill="#141419"/>
+  <circle cx="232" cy="150" r="6" fill="#8b8f99"/>
+</svg>

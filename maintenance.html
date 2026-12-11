@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!--
+  CarWise Egypt - Maintenance Tracker
+  BINF 301 - Team 23
+  Author: Adam Hisham - 19002056 (Team Leader)
+  Live API: NHTSA vPIC (car makes and models) - see js/maintenance.js
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarWise Egypt | Maintenance Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Shared navbar (same block on every page) ===== -->
+  <header class="navbar">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">CAR<span>WISE</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="planner.html">Mod Planner</a></li>
+        <li><a href="gallery.html">Build Gallery</a></li>
+        <li><a href="parts.html">Parts Finder</a></li>
+        <li><a href="garages.html">Garage Finder</a></li>
+        <li><a href="maintenance.html">Maintenance</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <a href="index.html" class="back-btn" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <h1>Maintenance tracker</h1>
+    </div>
+
+    <!-- ===== 1. Vehicle selector + Add vehicle ===== -->
+    <section class="vehicle-bar">
+      <div class="field">
+        <label for="vehicle-select">My vehicle</label>
+        <select id="vehicle-select"></select>
+      </div>
+      <button class="btn" id="show-vehicle-form">+ Add vehicle</button>
+    </section>
+
+    <!-- Add vehicle form (hidden until the button is clicked) -->
+    <section class="card hidden" id="vehicle-form-card" style="margin-bottom:22px">
+      <h2>Add a vehicle</h2>
+      <form class="form" id="vehicle-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="v-year">Year</label>
+            <select id="v-year"></select>
+          </div>
+          <div class="field">
+            <label for="v-make">Make</label>
+            <input id="v-make" list="make-list" placeholder="e.g. BMW" autocomplete="off">
+            <datalist id="make-list"></datalist>
+          </div>
+          <div class="field">
+            <label for="v-model">Model</label>
+            <input id="v-model" list="model-list" placeholder="e.g. 340i" autocomplete="off">
+            <datalist id="model-list"></datalist>
+          </div>
+        </div>
+        <p class="api-note" id="api-status">Loading car makes from the NHTSA vPIC API...</p>
+        <div class="msg" id="vehicle-msg"></div>
+        <div style="display:flex; gap:10px">
+          <button type="submit" class="btn">Save vehicle</button>
+          <button type="button" class="btn btn-ghost" id="cancel-vehicle">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== 2. Overview counters (updated live by JS) ===== -->
+    <section class="grid grid-3" style="margin-bottom:26px">
+      <div class="card stat">
+        <p class="eyebrow">Total service records</p>
+        <p class="num" id="count-records">0</p>
+      </div>
+      <div class="card stat">
+        <p class="eyebrow">Upcoming tasks</p>
+        <p class="num" id="count-upcoming">0</p>
+      </div>
+      <div class="card stat overdue">
+        <p class="eyebrow">Overdue tasks</p>
+        <p class="num" id="count-overdue">0</p>
+      </div>
+    </section>
+
+    <div class="mt-layout">
+      <!-- ===== 3. Left column: upcoming list + history ===== -->
+      <div>
+        <h2>Upcoming maintenance</h2>
+        <div class="list" id="upcoming-list"></div>
+
+        <h2 style="margin-top:30px">Maintenance history</h2>
+        <div class="card" style="padding:6px 8px; overflow-x:auto">
+          <table class="history-table">
+            <thead>
+              <tr><th>Date</th><th>Activity</th><th>Mileage</th><th></th></tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+          <p class="empty hidden" id="history-empty" style="margin:10px">No maintenance records yet for this vehicle.</p>
+        </div>
+      </div>
+
+      <!-- ===== 4. Right column: Add record / Set reminder forms ===== -->
+      <aside class="card">
+        <div class="tabs">
+          <button class="tab active" data-tab="record-form">+ Add record</button>
+          <button class="tab" data-tab="reminder-form">+ Set reminder</button>
+        </div>
+
+        <!-- Add maintenance record -->
+        <form class="form" id="record-form" novalidate>
+          <div class="field">
+            <label for="r-activity">Maintenance activity</label>
+            <input id="r-activity" list="activity-list" placeholder="e.g. Oil change">
+          </div>
+          <div class="field">
+            <label for="r-date">Service date</label>
+            <input type="date" id="r-date">
+          </div>
+          <div class="field">
+            <label for="r-mileage">Vehicle mileage (km)</label>
+            <input type="number" id="r-mileage" placeholder="e.g. 45000">
+          </div>
+          <div class="msg" id="record-msg"></div>
+          <button type="submit" class="btn btn-block">Save record</button>
+        </form>
+
+        <!-- Set maintenance reminder -->
+        <form class="form hidden" id="reminder-form" novalidate>
+          <div class="field">
+            <label for="m-activity">Maintenance activity</label>
+            <input id="m-activity" list="activity-list" placeholder="e.g. Brake inspection">
+          </div>
+          <div class="field">
+            <label for="m-date">Reminder date</label>
+            <input type="date" id="m-date">
+          </div>
+          <div class="field">
+            <label for="m-mileage">or target mileage (km)</label>
+            <input type="number" id="m-mileage" placeholder="e.g. 50000">
+          </div>
+          <p class="muted small">Enter a date, a target mileage, or both.</p>
+          <div class="msg" id="reminder-msg"></div>
+          <button type="submit" class="btn btn-block">Save reminder</button>
+        </form>
+
+        <!-- suggestions shared by both forms -->
+        <datalist id="activity-list">
+          <option value="Oil change">
+          <option value="Oil filter">
+          <option value="Air filter">
+          <option value="Brake pads">
+          <option value="Brake inspection">
+          <option value="Spark plugs">
+          <option value="Car battery">
+          <option value="Tire rotation">
+          <option value="Coolant flush">
+        </datalist>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===== Shared footer ===== -->
+  <footer class="footer">
+    <p>CarWise Egypt &middot; BINF 301 Team 23 &middot; German International University</p>
+    <p>Maintenance Tracker by Adam Hisham (19002056) &middot; Car data: <a href="https://vpic.nhtsa.dot.gov/api/" target="_blank" rel="noopener">NHTSA vPIC API</a></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/maintenance.js"></script>
+</body>
+</html>

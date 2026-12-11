@@ -1,0 +1,562 @@
+/* =====================================================================
+   CarWise Egypt - shared stylesheet (BINF 301, Team 23)
+   Used by every page of the site.
+   Shared base (palette, navbar, cards, buttons, forms, footer):
+     Adam Hisham - 19002056 (Team Leader)
+   Each feature has its own clearly labelled section further down,
+   written by that feature's owner.
+   Colors and fonts are taken from the team's PD2 Figma design.
+   ===================================================================== */
+
+/* ---------- 1. Design tokens (one palette for the whole site) ---------- */
+:root {
+  --bg: #0e0e12;          /* page background (Figma phone background) */
+  --surface: #1a1d23;     /* cards, inputs, navbar */
+  --surface-2: #22262e;   /* hovered cards, icon boxes */
+  --border: #2a2e37;      /* thin card borders */
+  --text: #f2f3f5;        /* main text */
+  --muted: #8b8f99;       /* small labels and descriptions */
+  --red: #c93d45;         /* CarWise accent: active chips, main buttons, prices */
+  --red-dark: #862e33;    /* "View Total Cost" button */
+  --blue: #3468d8;        /* "Join meet" buttons */
+  --green: #3fa66b;       /* success messages, "In stock" */
+  --pill: #9599a5;        /* light search pills (Gallery, Garage Finder) */
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --font: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- 2. Reset and base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 28px 20px 48px; }
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+h1 { font-size: 1.9rem; font-weight: 700; }
+h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 14px; }
+h3 { font-size: 1rem; font-weight: 600; }
+
+.muted { color: var(--muted); font-size: 0.9rem; }
+.small { font-size: 0.78rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; color: var(--muted); }
+.red { color: var(--red); }
+.hidden { display: none !important; }
+
+/* ---------- 3. Navbar (identical on every page) ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(14, 14, 18, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo { font-weight: 800; letter-spacing: 0.12em; font-size: 1rem; }
+.logo span { color: var(--red); }
+
+.nav-links { display: flex; list-style: none; gap: 4px; flex-wrap: wrap; }
+
+.nav-links a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover { background: var(--surface); color: var(--text); }
+.nav-links a.active { color: #fff; background: var(--red); }
+
+/* hamburger button, only shown on phones */
+.nav-toggle {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+/* ---------- 4. Page header with back arrow (Figma "< Title") ---------- */
+.page-head { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+
+.back-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.back-btn:hover { background: var(--red); transform: translateX(-2px); }
+.back-btn svg { width: 18px; height: 18px; }
+
+/* ---------- 5. Cards, list rows and icon boxes ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.card-hover { transition: transform 0.2s, border-color 0.2s, background 0.2s; cursor: pointer; }
+.card-hover:hover { transform: translateY(-3px); border-color: var(--red); background: var(--surface-2); }
+
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+/* list row used by parts, maintenance, garages ("icon | text | >") */
+.row-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.row-item:hover { border-color: var(--red); background: var(--surface-2); transform: translateX(3px); }
+.row-item .grow { flex: 1; min-width: 0; }
+.row-item .chev { color: var(--muted); font-size: 1.2rem; }
+
+.icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  color: var(--red);
+  flex-shrink: 0;
+}
+
+.icon-box svg { width: 20px; height: 20px; }
+
+.list { display: flex; flex-direction: column; gap: 12px; }
+
+/* ---------- 6. Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 11px 20px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  background: var(--red);
+  color: #fff;
+  transition: filter 0.2s, transform 0.15s;
+}
+
+.btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn-blue { background: var(--blue); }
+.btn-dark-red { background: var(--red-dark); }
+.btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.btn-block { width: 100%; }
+
+/* ---------- 7. Category chips (Parts Finder, Planner, Gallery) ---------- */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin: 14px 0 20px; }
+
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.chip:hover { color: var(--text); border-color: var(--red); }
+.chip.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+/* ---------- 8. Search bars ---------- */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px 6px 4px 14px;
+  transition: border-color 0.2s;
+}
+
+.search:focus-within { border-color: var(--red); }
+.search svg { width: 18px; height: 18px; color: var(--muted); flex-shrink: 0; }
+.search input { flex: 1; background: transparent; border: none; outline: none; padding: 9px 0; }
+
+/* light grey pill variant used in Build Gallery and Garage Finder */
+.search.pill { background: var(--pill); border-color: var(--pill); border-radius: 999px; }
+.search.pill input, .search.pill svg { color: #1c1f26; }
+.search.pill input::placeholder { color: #2f333c; }
+
+/* ---------- 9. Forms ---------- */
+.form { display: grid; gap: 14px; }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 0.8rem; color: var(--muted); }
+
+.field input,
+.field select,
+.field textarea {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus { border-color: var(--red); }
+.field textarea { resize: vertical; min-height: 80px; }
+
+/* feedback message under a form: error (red) or success (green) */
+.msg { font-size: 0.86rem; padding: 10px 12px; border-radius: var(--radius-sm); }
+.msg:empty { display: none; }
+.msg.error { background: rgba(201, 61, 69, 0.14); color: #ff8a90; border: 1px solid rgba(201, 61, 69, 0.4); }
+.msg.success { background: rgba(63, 166, 107, 0.14); color: #7fe0a6; border: 1px solid rgba(63, 166, 107, 0.4); }
+
+/* "No parts found" style empty states */
+.empty { text-align: center; color: var(--muted); padding: 28px 12px; border: 1px dashed var(--border); border-radius: var(--radius); }
+
+/* small rounded badge (e.g. "In stock", "Overdue") */
+.badge { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+.badge.green { background: rgba(63, 166, 107, 0.16); color: #7fe0a6; }
+.badge.red { background: rgba(201, 61, 69, 0.18); color: #ff8a90; }
+.badge.blue { background: rgba(52, 104, 216, 0.2); color: #8fb0ff; }
+
+/* ---------- 10. Modal (details pop-ups) ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  animation: pop 0.2s ease-out;
+}
+
+@keyframes pop { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.modal-close {
+  float: right;
+  background: var(--surface-2);
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.modal-close:hover { background: var(--red); }
+
+/* key/value table inside details views (Brand / Warranty / Replace every) */
+.kv { background: var(--bg); border-radius: var(--radius-sm); padding: 6px 14px; margin: 14px 0; }
+.kv div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+.kv div:last-child { border-bottom: none; }
+.kv span:first-child { color: var(--muted); }
+
+/* the illustration used for builds, meets and parts (from Figma) */
+.scene { border-radius: var(--radius-sm); overflow: hidden; background: #2a2d36; aspect-ratio: 16 / 9; }
+.scene img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- 11. Footer ---------- */
+.footer { border-top: 1px solid var(--border); padding: 22px 20px; text-align: center; color: var(--muted); font-size: 0.82rem; }
+.footer a { color: var(--text); }
+.footer a:hover { color: var(--red); }
+
+/* ---------- 12. Phone layout (shared) ---------- */
+@media (max-width: 860px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .nav-toggle { display: block; }
+
+  /* the menu becomes a drop-down that the hamburger opens (js/main.js) */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px 16px;
+  }
+
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 12px 14px; border-radius: var(--radius-sm); }
+
+  main { padding: 20px 16px 40px; }
+  h1 { font-size: 1.5rem; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* =====================================================================
+   FEATURE SECTIONS - each owner styles only their own page here
+   ===================================================================== */
+
+/* ---------- Home page - Adam Hisham 19002056 (shared, Team Leader) ---------- */
+.welcome { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 26px; }
+.welcome h1 { margin: 2px 0 4px; }
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+}
+
+.avatar svg { width: 22px; height: 22px; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+  margin-bottom: 34px;
+}
+
+.vehicle-card { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 28px; min-height: 190px; }
+.vehicle-card .name { font-size: 1.7rem; font-weight: 700; }
+.vehicle-card .km { font-size: 1.15rem; font-weight: 600; margin-top: 10px; }
+
+.hero-banner {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  min-height: 190px;
+}
+
+.hero-banner img { width: 100%; height: 100%; object-fit: cover; }
+
+.hero-banner .tagline {
+  position: absolute;
+  left: 20px;
+  right: 90px; /* keep clear of the sun */
+  top: 16px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.feature-tile { display: flex; flex-direction: column; gap: 12px; min-height: 130px; position: relative; }
+.feature-tile .icon-box { width: 38px; height: 38px; }
+.feature-tile h3 { font-size: 0.98rem; }
+.feature-tile .arrow { position: absolute; right: 16px; bottom: 16px; color: var(--muted); transition: color 0.2s, transform 0.2s; }
+.feature-tile:hover .arrow { color: var(--red); transform: translateX(4px); }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+}
+
+/* ---------- Modification Planner - Yousef Hisham 16005022 ---------- */
+.planner-car { display: flex; align-items: center; gap: 18px; }
+.planner-car .thumb { width: 120px; flex-shrink: 0; }
+.planner-car .name { font-weight: 700; font-size: 1.1rem; }
+
+button.card { width: 100%; color: inherit; font: inherit; text-align: left; }
+
+.mod-category {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.mod-category .icon-box { width: 52px; height: 52px; color: var(--text); background: transparent; }
+.mod-category .icon-box svg { width: 34px; height: 34px; }
+.mod-category.active { border-color: var(--red); background: var(--surface-2); }
+
+.mod-card { display: flex; flex-direction: column; gap: 8px; }
+.mod-card .price { color: var(--red); font-weight: 700; }
+.mod-card .btn { margin-top: auto; }
+.mod-card.added { border-color: var(--green); }
+
+.plan-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.plan-item:last-child { border-bottom: none; }
+.remove-x { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; }
+.remove-x:hover { color: var(--red); }
+.plan-total { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700; padding-top: 12px; }
+
+.planner-layout { display: grid; grid-template-columns: 1fr 340px; gap: 22px; align-items: start; }
+
+@media (max-width: 900px) {
+  .planner-layout { grid-template-columns: 1fr; }
+}
+
+/* ---------- Build Gallery - Daniel Hisham 19001778 ---------- */
+.build-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.build-card .scene { border-radius: 0; }
+.build-card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.build-card .foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; }
+
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.88rem;
+  transition: transform 0.15s;
+}
+
+.like-btn svg { width: 20px; height: 20px; }
+.like-btn:hover { transform: scale(1.1); }
+.like-btn.liked { color: var(--red); }
+.like-btn.liked svg { fill: var(--red); }
+
+.upload-preview { max-height: 180px; border-radius: var(--radius-sm); object-fit: cover; }
+
+/* ---------- Parts Finder - Ibrahim Yasser 16001033 ---------- */
+.part-price { color: var(--muted); font-size: 0.85rem; }
+.part-hero { display: grid; place-items: center; height: 170px; background: var(--bg); border-radius: var(--radius-sm); margin-bottom: 16px; }
+.part-hero .icon-box { width: 70px; height: 70px; border-radius: 50%; background: var(--surface); }
+.part-hero .icon-box svg { width: 30px; height: 30px; }
+.fit-note { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; margin: 10px 0; }
+.rates { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.rates .badge { font-size: 0.78rem; }
+.results-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.my-garage-count { position: relative; }
+
+/* ---------- Garage Finder - Ali Abaza 19003384 ---------- */
+.garage-search-row { grid-template-columns: 2fr 1fr auto; align-items: end; }
+.garage-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 22px; align-items: start; }
+.garage-row .icon-box { background: transparent; }
+.garage-row.selected { border-color: var(--red); background: var(--surface-2); }
+.map-frame { width: 100%; height: 260px; border: none; border-radius: var(--radius-sm); background: var(--bg); margin-top: 12px; }
+.services { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.unavailable { color: var(--muted); font-style: italic; }
+
+@media (max-width: 900px) {
+  .garage-layout { grid-template-columns: 1fr; }
+  .garage-search-row { grid-template-columns: 1fr; }
+}
+
+/* ---------- Maintenance Tracker - Adam Hisham 19002056 ---------- */
+.mt-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: start; }
+.vehicle-bar { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 22px; }
+.vehicle-bar .field { flex: 1; min-width: 200px; }
+
+.stat { text-align: left; }
+.stat .num { font-size: 2rem; font-weight: 800; }
+.stat.overdue .num { color: var(--red); }
+
+.task-row.overdue { border-color: var(--red); background: rgba(201, 61, 69, 0.08); }
+.task-row.overdue .icon-box { background: var(--red); color: #fff; }
+.task-due { font-size: 0.8rem; color: var(--muted); }
+.task-row.overdue .task-due { color: #ff8a90; }
+
+.history-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.history-table th { text-align: left; color: var(--muted); font-weight: 500; font-size: 0.78rem; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.history-table td { padding: 11px 10px; border-bottom: 1px solid var(--border); }
+.history-table tr:hover td { background: var(--surface-2); }
+
+.tabs { display: flex; background: var(--bg); border-radius: 999px; padding: 4px; gap: 4px; margin-bottom: 16px; }
+.tab { flex: 1; border: none; background: transparent; color: var(--muted); border-radius: 999px; padding: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem; transition: background 0.2s, color 0.2s; }
+.tab:hover { color: var(--text); }
+.tab.active { background: var(--red); color: #fff; }
+
+.api-note { font-size: 0.75rem; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .mt-layout { grid-template-columns: 1fr; }
+}
+
+/* ---------- Car Community & Meets - Jonathan Morad 19002195 ---------- */
+.community-wrap { max-width: 760px; margin: 0 auto; }
+.post { display: flex; flex-direction: column; gap: 12px; }
+.post-head { display: flex; align-items: center; gap: 10px; }
+.post-head .avatar { width: 36px; height: 36px; }
+.post-actions { display: flex; gap: 18px; }
+.comment-btn { background: none; border: none; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; cursor: pointer; font-size: 0.88rem; }
+.comment-btn svg { width: 20px; height: 20px; }
+.comment-btn:hover { color: var(--text); }
+.comments { border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; }
+
+.meet-card { padding: 0; overflow: hidden; }
+.meet-card .scene { border-radius: 0; position: relative; }
+.date-badge { position: absolute; top: 12px; left: 12px; background: var(--surface); border-radius: 8px; padding: 4px 10px; text-align: center; line-height: 1.1; }
+.date-badge .m { font-size: 0.6rem; color: var(--red); text-transform: uppercase; font-weight: 700; }
+.date-badge .d { font-size: 1.2rem; font-weight: 800; }
+.meet-card .body { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.meet-card.joined { border-color: var(--blue); }
+
+.meet-mini { display: flex; gap: 14px; align-items: center; }
+.meet-mini .scene { width: 70px; aspect-ratio: 1; flex-shrink: 0; }
+
+.info-split { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); border-radius: var(--radius-sm); margin: 14px 0; }
+.info-split div { padding: 12px 14px; }
+.info-split div + div { border-left: 1px solid var(--border); }
+.dots { display: flex; gap: 4px; margin: 8px 0; }
+.dots span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 0.65rem; }
+.weather { display: flex; align-items: center; gap: 12px; background: var(--bg); border-radius: var(--radius-sm); padding: 12px 14px; margin: 10px 0; }
+.weather .temp { font-size: 1.4rem; font-weight: 800; }
