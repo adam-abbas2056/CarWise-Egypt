@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+  CarWise Egypt - Car Community & Meets
+  BINF 301 - Team 23
+  Author: Jonathan Morad - 19002195
+  Live API: Open-Meteo (weather forecast for each meet) - see js/community.js
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarWise Egypt | Community &amp; Meets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Shared navbar (same block on every page) ===== -->
+  <header class="navbar">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">CAR<span>WISE</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="planner.html">Mod Planner</a></li>
+        <li><a href="gallery.html">Build Gallery</a></li>
+        <li><a href="parts.html">Parts Finder</a></li>
+        <li><a href="garages.html">Garage Finder</a></li>
+        <li><a href="maintenance.html">Maintenance</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="community-wrap">
+      <div class="page-head">
+        <a href="index.html" class="back-btn" aria-label="Back to home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </a>
+        <h1 style="flex:1">Community</h1>
+        <button class="back-btn" id="new-post-btn" title="New post" style="border:none; color:var(--red); font-size:1.5rem; cursor:pointer">+</button>
+      </div>
+
+      <!-- ===== Posts / Meets tabs (Figma) ===== -->
+      <div class="tabs">
+        <button class="tab active" data-view="posts-view">Posts</button>
+        <button class="tab" data-view="meets-view">Meets</button>
+      </div>
+
+      <!-- ===== POSTS ===== -->
+      <section id="posts-view">
+        <form class="card form hidden" id="post-form" style="margin-bottom:16px" novalidate>
+          <div class="field">
+            <label for="post-text">Share a post</label>
+            <textarea id="post-text" placeholder="What's happening with your car?"></textarea>
+          </div>
+          <div class="msg" id="post-msg"></div>
+          <button type="submit" class="btn">Post</button>
+        </form>
+
+        <p class="eyebrow" style="margin-bottom:10px">Community posts</p>
+        <div class="list" id="posts-list"></div>
+      </section>
+
+      <!-- ===== MEETS ===== -->
+      <section id="meets-view" class="hidden">
+        <p class="eyebrow" style="margin-bottom:10px">Upcoming meets</p>
+        <div class="msg" id="meet-msg" style="margin-bottom:12px"></div>
+        <div class="list" id="meets-list"></div>
+
+        <p class="eyebrow" style="margin:24px 0 10px">Also this week</p>
+        <div class="list" id="also-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== Meet details (pop-up, Figma "Meet Details") ===== -->
+  <div class="modal hidden" id="meet-modal">
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="Close">&times;</button>
+      <div id="meet-details"></div>
+    </div>
+  </div>
+
+  <!-- ===== Shared footer ===== -->
+  <footer class="footer">
+    <p>CarWise Egypt &middot; BINF 301 Team 23 &middot; German International University</p>
+    <p>Community &amp; Meets by Jonathan Morad (19002195) &middot; Weather: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/community.js"></script>
+</body>
+</html>

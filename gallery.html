@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!--
+  CarWise Egypt - Build Gallery
+  BINF 301 - Team 23
+  Author: Daniel Hisham - 19001778
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarWise Egypt | Build Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Shared navbar (same block on every page) ===== -->
+  <header class="navbar">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">CAR<span>WISE</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="planner.html">Mod Planner</a></li>
+        <li><a href="gallery.html">Build Gallery</a></li>
+        <li><a href="parts.html">Parts Finder</a></li>
+        <li><a href="garages.html">Garage Finder</a></li>
+        <li><a href="maintenance.html">Maintenance</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <a href="index.html" class="back-btn" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <h1 class="grow" style="flex:1">Build Gallery</h1>
+      <button class="btn" id="open-upload">+ Upload your build</button>
+    </div>
+
+    <!-- ===== Search + filter ===== -->
+    <p class="muted" style="margin-bottom:8px">Available cars</p>
+    <label class="search pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+      <input type="search" id="gallery-search" placeholder="Search for a car...">
+    </label>
+
+    <div class="chips" id="make-chips">
+      <button class="chip active" data-make="All">All</button>
+      <button class="chip" data-make="BMW">BMW</button>
+      <button class="chip" data-make="Mercedes">Mercedes</button>
+      <button class="chip" data-make="Audi">Audi</button>
+      <button class="chip" data-make="Other">Other</button>
+    </div>
+
+    <!-- ===== Build cards (drawn by js/gallery.js) ===== -->
+    <section class="grid grid-3" id="builds-grid"></section>
+    <p class="empty hidden" id="no-builds">No builds found</p>
+  </main>
+
+  <!-- ===== Upload form (pop-up) ===== -->
+  <div class="modal hidden" id="upload-modal">
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="Close">&times;</button>
+      <h2>Upload your build</h2>
+      <form class="form" id="upload-form" novalidate>
+        <div class="field">
+          <label for="u-image">Car picture (JPG, PNG or WEBP)</label>
+          <input type="file" id="u-image" accept="image/*">
+        </div>
+        <img class="upload-preview hidden" id="u-preview" alt="Preview of your picture">
+        <div class="field">
+          <label for="u-name">Vehicle name</label>
+          <input id="u-name" placeholder="e.g. BMW M4 Competition">
+        </div>
+        <div class="field">
+          <label for="u-make">Make</label>
+          <select id="u-make">
+            <option value="BMW">BMW</option>
+            <option value="Mercedes">Mercedes</option>
+            <option value="Audi">Audi</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="u-desc">Build description</label>
+          <textarea id="u-desc" placeholder="What did you change on your car?"></textarea>
+        </div>
+        <div class="field">
+          <label for="u-mods">Modifications (comma separated)</label>
+          <input id="u-mods" placeholder="e.g. Coilovers, Sport exhaust, Wrap">
+        </div>
+        <div class="msg" id="upload-msg"></div>
+        <button type="submit" class="btn btn-block">Publish build</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Build details (pop-up) ===== -->
+  <div class="modal hidden" id="details-modal">
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="Close">&times;</button>
+      <div id="details-content"></div>
+    </div>
+  </div>
+
+  <!-- ===== Shared footer ===== -->
+  <footer class="footer">
+    <p>CarWise Egypt &middot; BINF 301 Team 23 &middot; German International University</p>
+    <p>Build Gallery by Daniel Hisham (19001778)</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

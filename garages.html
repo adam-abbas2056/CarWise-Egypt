@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!--
+  CarWise Egypt - Garage Finder
+  BINF 301 - Team 23
+  Author: Ali Abaza - 19003384
+  Live API: OpenStreetMap Nominatim (area search) + OpenStreetMap map embed - see js/garages.js
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarWise Egypt | Garage Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Shared navbar (same block on every page) ===== -->
+  <header class="navbar">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">CAR<span>WISE</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="planner.html">Mod Planner</a></li>
+        <li><a href="gallery.html">Build Gallery</a></li>
+        <li><a href="parts.html">Parts Finder</a></li>
+        <li><a href="garages.html">Garage Finder</a></li>
+        <li><a href="maintenance.html">Maintenance</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <a href="index.html" class="back-btn" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <h1>Garage Finder</h1>
+    </div>
+
+    <!-- ===== Search by area + service filter ===== -->
+    <form id="garage-search-form" class="form" novalidate>
+      <div class="form-row garage-search-row">
+        <div class="field">
+          <label for="area-input">Available garages</label>
+          <label class="search pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+            <input type="search" id="area-input" list="area-list" placeholder="Search for a spot...">
+          </label>
+          <datalist id="area-list"></datalist>
+        </div>
+        <div class="field">
+          <label for="service-select">Service type</label>
+          <select id="service-select">
+            <option value="All">All services</option>
+            <option value="Maintenance">Maintenance</option>
+            <option value="Tuning">Tuning</option>
+            <option value="Bodywork">Bodywork</option>
+            <option value="Tires">Tires</option>
+            <option value="Electrical">Electrical</option>
+            <option value="Detailing">Detailing</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">Search</button>
+      </div>
+      <div class="msg" id="garage-msg"></div>
+    </form>
+
+    <div class="garage-layout" style="margin-top:22px">
+      <!-- ===== Garage list (drawn by js/garages.js) ===== -->
+      <section>
+        <div class="results-head">
+          <h2 id="garage-title" style="margin:0">All garages</h2>
+          <span class="muted small" id="garage-count"></span>
+        </div>
+        <div class="list" id="garage-list"></div>
+      </section>
+
+      <!-- ===== Garage details + live map ===== -->
+      <aside class="card" id="garage-details">
+        <p class="eyebrow">Garage details</p>
+        <p class="muted" style="margin-top:8px">Choose a garage from the list to see its services, contact details and location.</p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===== Shared footer ===== -->
+  <footer class="footer">
+    <p>CarWise Egypt &middot; BINF 301 Team 23 &middot; German International University</p>
+    <p>Garage Finder by Ali Abaza (19003384) &middot; Maps &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/garages.js"></script>
+</body>
+</html>

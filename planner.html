@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!--
+  CarWise Egypt - Modification Planner
+  BINF 301 - Team 23
+  Author: Yousef Hisham - 16005022
+  Live API: NHTSA vPIC (car makes and models) - see js/planner.js
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarWise Egypt | Modification Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Shared navbar (same block on every page) ===== -->
+  <header class="navbar">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">CAR<span>WISE</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="planner.html">Mod Planner</a></li>
+        <li><a href="gallery.html">Build Gallery</a></li>
+        <li><a href="parts.html">Parts Finder</a></li>
+        <li><a href="garages.html">Garage Finder</a></li>
+        <li><a href="maintenance.html">Maintenance</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <a href="index.html" class="back-btn" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <h1>Modification Planner</h1>
+    </div>
+
+    <div class="planner-layout">
+      <div>
+        <!-- ===== 1. Selected vehicle card (Figma: BMW 320i 2016 - 2.0 turbo) ===== -->
+        <section class="card planner-car" style="margin-bottom:16px">
+          <div class="scene thumb"><img src="img/scene.svg" alt="Your car"></div>
+          <div class="grow">
+            <p class="eyebrow">Planning for</p>
+            <p class="name" id="car-name">BMW 320i</p>
+            <p class="muted" id="car-year">2016 - 2.0 turbo</p>
+          </div>
+          <button class="btn btn-ghost" id="change-car">Change car</button>
+        </section>
+
+        <!-- Vehicle selection form (make, model, year) -->
+        <section class="card hidden" id="car-form-card" style="margin-bottom:16px">
+          <h2>Select your vehicle</h2>
+          <form class="form" id="car-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="p-make">Make</label>
+                <select id="p-make"><option value="">Loading makes...</option></select>
+              </div>
+              <div class="field">
+                <label for="p-year">Year</label>
+                <select id="p-year"></select>
+              </div>
+              <div class="field">
+                <label for="p-model">Model</label>
+                <select id="p-model"><option value="">Choose make and year first</option></select>
+              </div>
+            </div>
+            <p class="api-note" id="planner-api">Car makes come live from the NHTSA vPIC API.</p>
+            <div class="msg" id="car-msg"></div>
+            <button type="submit" class="btn">Use this vehicle</button>
+          </form>
+        </section>
+
+        <!-- ===== 2. Modification categories ===== -->
+        <section class="list" id="category-list">
+          <button class="card card-hover mod-category" data-category="Exterior">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
+            <span class="grow" style="text-align:left">Exterior Mods</span>
+            <span class="chev">&rsaquo;</span>
+          </button>
+          <button class="card card-hover mod-category" data-category="Interior">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l1 8H7z"/><path d="M6 11h12v4H6zM8 15l-1 6M16 15l1 6"/></svg></span>
+            <span class="grow" style="text-align:left">Interior mods</span>
+            <span class="chev">&rsaquo;</span>
+          </button>
+          <button class="card card-hover mod-category" data-category="Performance">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><path d="M6 16h1M17 16h1M12 8V9"/></svg></span>
+            <span class="grow" style="text-align:left">Performance mods</span>
+            <span class="chev">&rsaquo;</span>
+          </button>
+        </section>
+
+        <!-- ===== 3. Available modifications for the chosen category ===== -->
+        <section style="margin-top:26px">
+          <h2 id="mods-title">Available modifications</h2>
+          <div class="grid grid-2" id="mods-grid"></div>
+        </section>
+      </div>
+
+      <!-- ===== 4. My build plan ===== -->
+      <aside class="card" style="position:sticky; top:84px">
+        <h2>My build plan</h2>
+        <div id="plan-list"></div>
+        <div class="plan-total hidden" id="total-box">
+          <span>Estimated total</span>
+          <span id="plan-total">0 EGP</span>
+        </div>
+        <div class="msg" id="plan-msg" style="margin-top:12px"></div>
+        <div class="form" style="margin-top:14px">
+          <button class="btn btn-dark-red btn-block" id="view-total">View Total Cost</button>
+          <button class="btn btn-block" id="save-plan">Save build plan</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===== Shared footer ===== -->
+  <footer class="footer">
+    <p>CarWise Egypt &middot; BINF 301 Team 23 &middot; German International University</p>
+    <p>Modification Planner by Yousef Hisham (16005022) &middot; Car data: <a href="https://vpic.nhtsa.dot.gov/api/" target="_blank" rel="noopener">NHTSA vPIC API</a></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/planner.js"></script>
+</body>
+</html>

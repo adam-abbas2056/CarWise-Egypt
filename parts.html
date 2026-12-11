@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!--
+  CarWise Egypt - Parts Finder
+  BINF 301 - Team 23
+  Author: Ibrahim Yasser - 16001033
+  Live API: ExchangeRate-API open endpoint (EGP -> USD / EUR) - see js/parts.js
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarWise Egypt | Parts Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Shared navbar (same block on every page) ===== -->
+  <header class="navbar">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">CAR<span>WISE</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="planner.html">Mod Planner</a></li>
+        <li><a href="gallery.html">Build Gallery</a></li>
+        <li><a href="parts.html">Parts Finder</a></li>
+        <li><a href="garages.html">Garage Finder</a></li>
+        <li><a href="maintenance.html">Maintenance</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <a href="index.html" class="back-btn" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <h1 style="flex:1">Parts Finder</h1>
+      <span class="badge" id="garage-count">My garage: 0 parts</span>
+    </div>
+
+    <!-- ===== Live exchange rate strip ===== -->
+    <div class="card" style="margin-bottom:16px; padding:12px 16px">
+      <p class="eyebrow">Live exchange rates</p>
+      <div class="rates" id="rates"><span class="muted small">Loading today's EGP rates...</span></div>
+    </div>
+
+    <!-- ===== Search ===== -->
+    <form class="search" id="parts-search-form">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+      <input type="search" id="parts-search" placeholder="Search for a part...">
+      <button type="submit" class="btn" style="padding:8px 16px">Search</button>
+    </form>
+
+    <!-- ===== Category chips ===== -->
+    <div class="chips" id="part-chips">
+      <button class="chip active" data-category="All">All</button>
+      <button class="chip" data-category="Engine">Engine</button>
+      <button class="chip" data-category="Brakes">Brakes</button>
+      <button class="chip" data-category="Filters">Filters</button>
+      <button class="chip" data-category="Electrical">Electrical</button>
+      <button class="chip" data-category="Performance">Performance</button>
+      <button class="chip" data-category="Suspension">Suspension</button>
+      <button class="chip" data-category="Exterior">Exterior</button>
+      <button class="chip" data-category="Interior">Interior</button>
+    </div>
+
+    <!-- ===== Results (drawn by js/parts.js) ===== -->
+    <div class="results-head">
+      <h2 id="results-title" style="margin:0">Popular parts</h2>
+      <span class="muted small" id="results-count"></span>
+    </div>
+    <div class="msg" id="search-msg" style="margin-bottom:12px"></div>
+    <section class="grid grid-2" id="parts-list"></section>
+  </main>
+
+  <!-- ===== Part details (pop-up, Figma "Part Details") ===== -->
+  <div class="modal hidden" id="part-modal">
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="Close">&times;</button>
+      <div id="part-details"></div>
+    </div>
+  </div>
+
+  <!-- ===== Shared footer ===== -->
+  <footer class="footer">
+    <p>CarWise Egypt &middot; BINF 301 Team 23 &middot; German International University</p>
+    <p>Parts Finder by Ibrahim Yasser (16001033) &middot; Rates: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/parts.js"></script>
+</body>
+</html>
